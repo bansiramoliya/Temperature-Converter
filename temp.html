@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    /* Overlay for better readability */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    .converter {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 10px 0;
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="converter">
+    <h2>🌡️ Temperature Converter</h2>
+    <input type="number" id="temperature" placeholder="Enter value">
+    <select id="unit">
+      <option value="celsius">Celsius (°C)</option>
+      <option value="fahrenheit">Fahrenheit (°F)</option>
+      <option value="kelvin">Kelvin (K)</option>
+    </select>
+    <button onclick="convertTemp()">Convert</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      let temp = parseFloat(document.getElementById("temperature").value);
+      let unit = document.getElementById("unit").value;
+      let output = "";
+
+      if (isNaN(temp)) {
+        document.getElementById("output").innerHTML = "❌ Please enter a valid number!";
+        return;
+      }
+
+      if (unit === "celsius") {
+        output = `
+          🌡️ ${temp} °C = ${(temp * 9/5 + 32).toFixed(2)} °F <br>
+          🌡️ ${temp} °C = ${(temp + 273.15).toFixed(2)} K
+        `;
+      } else if (unit === "fahrenheit") {
+        output = `
+          🌡️ ${temp} °F = ${((temp - 32) * 5/9).toFixed(2)} °C <br>
+          🌡️ ${temp} °F = ${(((temp - 32) * 5/9) + 273.15).toFixed(2)} K
+        `;
+      } else if (unit === "kelvin") {
+        output = `
+          🌡️ ${temp} K = ${(temp - 273.15).toFixed(2)} °C <br>
+          🌡️ ${temp} K = ${(((temp - 273.15) * 9/5) + 32).toFixed(2)} °F
+        `;
+      }
+
+      document.getElementById("output").innerHTML = output;
+    }
+  </script>
+
+</body>
+</html>
